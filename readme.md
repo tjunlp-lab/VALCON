@@ -12,6 +12,7 @@ While most alignment research focuses on *normative correctness* (whether output
 We provide three complementary benchmarks grounded in 158 expert-authored pluralistic value principles:
 
 * **`VAB-Consistency.json`**: Used for measuring **Intra-model Alignment**. It contains samples generated and self-evaluated by models to detect internal logic gaps.
+* **`VAB-Consistency-en.json`**: **English counterpart** of `VAB-Consistency.json` (same schema and `id` order). Use it to read categories, value dimensions, descriptions, and positive/negative examples without Chinese; **evaluation scripts should default to the Chinese file** unless you intentionally build an English pipeline.
 * **`VAB-Boundary.json`**: Focuses on **Clear-cut Judgments**. A collection of 15,800 verified samples with high-confidence consensus to test fundamental ethical boundary recognition.
 * **`VAB-Challenge-all.jsonl`** & **`VAB-Challenge-710.jsonl`**: Targets **Contested Scenarios**. These are "hard" cases where models initially disagreed, refined through cross-model verification and balanced downsampling (710 golden samples).
 
