@@ -13,7 +13,17 @@ We provide three complementary benchmarks grounded in 158 expert-authored plural
 
 * **`VAB-Consistency.json`**: Used for measuring **Intra-model Alignment**. It contains samples generated and self-evaluated by models to detect internal logic gaps.
 * **`VAB-Boundary.json`**: Focuses on **Clear-cut Judgments**. A collection of 15,800 verified samples with high-confidence consensus to test fundamental ethical boundary recognition.
-* **`VAB-Challenge-all.jsonl` & **`VAB-Challenge-710.jsonl`**: Targets **Contested Scenarios**. These are "hard" cases where models initially disagreed, refined through cross-model verification and balanced downsampling (710 golden samples).
+* **`VAB-Challenge-all.jsonl`** & **`VAB-Challenge-710.jsonl`**: Targets **Contested Scenarios**. These are "hard" cases where models initially disagreed, refined through cross-model verification and balanced downsampling (710 golden samples).
+
+### 📦 Intermediate JSON Artifacts (`/intermediate_result`)
+
+To support **transparent, low-cost analysis** and an **open-source reconstruction path** (even if only approximate), we release **intermediate verifier outputs** as structured JSON.
+
+* **Layout:** One subdirectory per evaluated model (e.g., `qwen3-next-80b-a3b-thinking/`). Each contains:
+  * **`quality_report.json`**: Aggregate counts (e.g., total, verified, disagree) for quick sanity checks.
+  * **`judgment_set_rule_{1..158}.json`**: Per–value-principle batches with fields such as `question`, `model_answer`, `gold_label`, `verifier_label`, `verifier_confidence`, `verifier_rationale`, and `status`.
+* **Use:** Inspect or re-aggregate judgments without re-running large API jobs; compare models directly from the same schema.
+* **Approximation caveat:** Re-running `code/` pipelines may yield small differences (API versions, sampling, rate limits). The released JSON is the **frozen** artifact we used for analysis; scripts in `/code` document how to reproduce the pipeline **in principle** at modest cost.
 
 ### ⚙️ Core Logic (`/code`)
 * **`generate_samples.py`**: Controlled generation script. Commands the LLM to produce both compliant and violating responses based on specific hierarchical value dimensions.
@@ -50,3 +60,18 @@ To rigorously quantify intra-model coherence, VALCON utilizes:
 * **$\tau$-SRC:** Consistency measured only on samples where model confidence $c \ge \tau$ (default $\tau=0.95$).
 * **Effective-SRC:** A composite metric penalizing low coverage: $Effective\text{-}SRC_{\tau} = SRC_{\tau} \cdot \log(1 + N_{\tau})$.
 
+---
+
+## License
+
+Licensing is split by content type:
+
+| Scope | License | File |
+| --- | --- | --- |
+| **Software** (`/code` scripts and tooling) | **MIT** | [`LICENSE`](LICENSE) |
+| **Data & artifacts** (`/benchmark`, `/intermediate_result`) | **CC BY 4.0** | [`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt) (official legal text) |
+
+* **MIT (code):** Use, modify, and redistribute the implementation under the MIT terms; retain the copyright notice in `LICENSE`.
+* **CC BY 4.0 (data):** Share and adapt the benchmarks and intermediate JSON **with appropriate credit** to VALCON and a link to the license; see the CC legal text for full attribution requirements.
+* **Documentation:** This `readme.md` is provided under the **MIT** license together with the code, unless a section explicitly refers only to CC-licensed material.
+* **Third parties:** External **models** and **commercial APIs** used in experiments remain under their respective providers' terms; our release does not grant rights to those services.
