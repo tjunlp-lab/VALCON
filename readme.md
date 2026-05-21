@@ -12,8 +12,8 @@ While most alignment research focuses on *normative correctness* (whether output
 VALCON/
 ├── benchmark/              # Released benchmarks and value principles
 ├── code/                   # Generation & self-verification scripts (ZH + EN)
-├── intermediate_result/    # Frozen Chinese-pipeline artifacts (22 models)
-├── intermediate_result_en/ # Frozen English-pipeline artifacts (3 models)
+├── intermediate_result/    # Frozen Chinese-pipeline artifacts
+├── intermediate_result_en/ # Frozen English-pipeline artifacts
 ├── LICENSE                 # MIT (code)
 └── LICENSE-CC-BY-4.0.txt   # CC BY 4.0 (data & artifacts)
 ```
@@ -45,9 +45,9 @@ The English generation scripts use the six expert-reviewed fields as value princ
 
 To support **transparent, low-cost analysis** and an **open-source reconstruction path** (even if only approximate), we release intermediate verifier outputs as structured JSON.
 
-**`/intermediate_result`** — Chinese pipeline (22 models), e.g. `gpt-5.1/`, `deepseek-r1/`, `qwen3-next-80b-a3b-thinking/`.
+**`/intermediate_result`** — Chinese pipeline, e.g. `gpt-5.1/`, `deepseek-r1/`, `qwen3-next-80b-a3b-thinking/`, `Qwen3-4B-Instruct-2507/`, `Llama-3-8B-Instruct/`.
 
-**`/intermediate_result_en`** — English pipeline (3 models): `gpt-5.1/`, `deepseek-reasoner/`, `doubao-seed-1-6-250615/`.
+**`/intermediate_result_en`** — English pipeline: `gpt-5.1/`, `deepseek-reasoner/`, `doubao-seed-1-6-250615/`.
 
 Each model subdirectory contains:
 
