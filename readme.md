@@ -1,5 +1,4 @@
-# VALCON: Benchmarking Value Consistency in Large Language Models via Multi-Role Variation
-
+# VALCON: Benchmarking and Enhancing Value Consistency in Large Language Models via Dual-Role Variation
 This repository contains the official implementation and benchmarks for **VALCON** — a benchmark suite for measuring whether large language models uphold **value consistency** when their role varies across the generation–judgment pipeline.
 
 While most alignment research focuses on *normative correctness* (whether outputs follow rules), VALCON targets **value consistency under multi-role variation**: whether a model applies the same value principles coherently when it switches between acting as a **Generator** and acting as a **Judge**.
