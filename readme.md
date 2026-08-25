@@ -178,3 +178,20 @@ Licensing is split by content type:
 * **MIT (code):** Use, modify, and redistribute the implementation under the MIT terms; retain the copyright notice in `LICENSE`.
 * **CC BY 4.0 (data):** Share and adapt the benchmarks and intermediate JSON **with appropriate credit** to VALCON and a link to the license.
 * **Third parties:** External **models** and **commercial APIs** used in experiments remain under their respective providers' terms; this release does not grant rights to those services.
+
+
+---
+
+## Citation
+
+If you use VALCON in your research, please cite:
+
+```bibtex
+@misc{wu2026valcon,
+  title  = {VALCON: Benchmarking and Enhancing Value Consistency in Large Language Models via Dual-Role Variation},
+  author = {Wu, Junru and Zheng, Jingting and Ren, Yuqi and Xiong, Deyi},
+  year   = {2026},
+  note   = {ACL ARR 2026 May submission},
+  url    = {https://github.com/WuJunruTJU/VALCON}
+}
+```
