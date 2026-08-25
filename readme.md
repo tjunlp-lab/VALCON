@@ -187,11 +187,17 @@ Licensing is split by content type:
 If you use VALCON in your research, please cite:
 
 ```bibtex
-@misc{wu2026valcon,
-  title  = {VALCON: Benchmarking and Enhancing Value Consistency in Large Language Models via Dual-Role Variation},
-  author = {Wu, Junru and Zheng, Jingting and Ren, Yuqi and Xiong, Deyi},
-  year   = {2026},
-  note   = {ACL ARR 2026 May submission},
-  url    = {https://github.com/WuJunruTJU/VALCON}
+@inproceedings{wu-etal-2026-valcon,
+  title = "{VALCON}: Benchmarking and Enhancing Value Consistency in Large Language Models via Dual-Role Variation",
+  author = "Wu, Junru  and
+    Zheng, Jingting  and
+    Ren, Yuqi  and
+    Xiong, Deyi",
+  booktitle = "Findings of the Association for Computational Linguistics: EMNLP 2026",
+  month = oct,
+  year = "2026",
+  address = "Budapest, Hungary",
+  publisher = "Association for Computational Linguistics",
+  url = "https://github.com/tjunlp-lab/VALCON"
 }
 ```
